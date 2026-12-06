@@ -17,7 +17,8 @@ export async function evaluateAnswer(
   // Initialize Gemini AI
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash", // This model supports image + text inputs
+    // Must support PDF + text input. Override with GEMINI_MODEL when Google retires this one.
+    model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
   });
 
   // Ensure the pdfBase64 is in the correct format
